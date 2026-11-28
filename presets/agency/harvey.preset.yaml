@@ -9,6 +9,7 @@ persona:
   company: "{{AGENCY_NAME}}"
   role: "{{SENDER_ROLE}}"
   email: "{{SENDER_EMAIL}}"
+  linkedin: ""
   tone: "friendly, direct, low-pressure"
 
 product:

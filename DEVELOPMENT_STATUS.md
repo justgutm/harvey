@@ -20,3 +20,9 @@ Updated: 2026-11-28. Model: one private Harvey per client; client-paid Claude Pr
 
 ## Deployment status
 Nothing deployed.
+
+## Update 2026-11-28 (demo run, cloud sandbox)
+- Preset applied to a scratch copy: `signals --confirm free` OK (26 confirmed), config loads.
+- Bug found and fixed by the demo: preset lacked required `persona.linkedin`.
+- Live discovery could NOT run in the cloud sandbox (network blocked: geocoding 403) and Claude is not signed in there. Live demo must run on a real computer: `bash deploy/local-demo.sh`.
+- Added `deploy/local-demo.sh` for the laptop test.
