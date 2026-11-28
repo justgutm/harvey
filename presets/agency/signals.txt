@@ -1,0 +1,17 @@
+# Buying signals worth confirming for an agency client (see `harvey signals`).
+# Free (read the business's own public pages):
+NO_WEBSITE
+UNCLAIMED_LISTING
+REVIEW_COUNT
+REVIEW_RATING
+RUNNING_GOOGLE_ADS
+RUNNING_META_ADS
+NO_ONLINE_BOOKING
+NO_SCHEMA_MARKUP
+BLOG_STALE
+INCUMBENT_AGENCY
+TECH_STACK
+CONTACT_FOUND
+LIKELY_OWNER
+# Paid, confirm only after the client agrees to the cost:
+#   SERP_RANK, MAPS_RANK, EMAIL_STATUS

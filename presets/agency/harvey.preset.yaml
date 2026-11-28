@@ -1,0 +1,84 @@
+# Agency Pipeline Engine — client preset.
+# deploy/setup-client.sh fills the {{PLACEHOLDERS}} and writes this to
+# harvey.local.yaml (which Harvey reads in preference to harvey.yaml).
+# The client is a marketing / web-design / SEO agency that sells to LOCAL
+# businesses. Everything below is a starting point to review with the client.
+
+persona:
+  name: "{{SENDER_NAME}}"
+  company: "{{AGENCY_NAME}}"
+  role: "{{SENDER_ROLE}}"
+  email: "{{SENDER_EMAIL}}"
+  linkedin: ""
+  tone: "friendly, direct, low-pressure"
+
+product:
+  name: "{{AGENCY_NAME}}"
+  description: "{{AGENCY_DESCRIPTION}}"
+  pricing: ""
+  key_benefits:
+    - "{{BENEFIT_1}}"
+    - "{{BENEFIT_2}}"
+    - "{{BENEFIT_3}}"
+  objection_responses:
+    "too expensive": "Fair. Happy to start with one small fix so you can see the result before deciding on anything bigger."
+    "already have an agency": "Good to hear. Curious what you'd change about it if you could change one thing?"
+    "not interested": "No problem at all. I won't email again."
+  offer:
+    primary: "{{PRIMARY_OFFER}}"
+    entry: "{{ENTRY_OFFER}}"          # e.g. "free 10-minute website review"
+    goal: "book_call"
+    booking_method: "calendar_link"
+    booking_url: "{{BOOKING_URL}}"
+    meeting_duration: "15 minutes"
+    meeting_owner: "{{SENDER_NAME}}"
+
+icp:
+  industries:                        # who the AGENCY wants as customers
+    - "{{TARGET_INDUSTRY_1}}"
+    - "{{TARGET_INDUSTRY_2}}"
+  company_size: "2-50 employees"
+  titles:
+    - "Owner"
+    - "Founder"
+    - "General Manager"
+    - "Marketing Manager"
+  geography:
+    - "{{TARGET_CITY_1}}"
+  hiring_signals: []
+
+channels:
+  email:
+    enabled: true
+    provider: "gmail"
+    max_daily_sends: 20              # start low; raise only after warmup
+    require_approval: true           # DO NOT switch off for new clients
+    send_to_risky: false
+    max_bounce_rate: 0.05
+    warmup:
+      start_date: "{{WARMUP_START_DATE}}"
+      min_days: 14
+      start_sends: 5
+      daily_increase: 3
+    send_window:
+      start: "08:00"
+      end: "17:00"
+      weekdays_only: true
+      recipient_timezone: true
+  linkedin:
+    enabled: false
+
+usage:
+  max_daily_claude_percent: 60       # leave headroom for the client's own use
+  heartbeat_interval_minutes: 15
+  quiet_hours:
+    start: "21:00"
+    end: "07:00"
+    timezone: "{{TIMEZONE}}"
+
+compliance:
+  postal_address: "{{POSTAL_ADDRESS}}"   # REQUIRED by US CAN-SPAM
+  opt_out_line: 'Not interested? Reply "no thanks" and I won''t email again.'
+  do_not_contact: []
+  precleared:
+    enabled: false

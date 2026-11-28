@@ -1,0 +1,14 @@
+# Harvey refuses any request whose Host or Origin is not loopback (a defence
+# against DNS-rebinding). Caddy therefore presents the public site to Harvey
+# as 127.0.0.1:5555. Harvey's own 256-bit access token is still required for
+# every data request, so the public page shows nothing without it.
+{$DOMAIN} {
+	encode gzip
+	reverse_proxy 127.0.0.1:5555 {
+		header_up Host 127.0.0.1:5555
+		header_up Origin http://127.0.0.1:5555
+		header_up -X-Forwarded-For
+		header_up -X-Forwarded-Host
+		header_up -X-Forwarded-Proto
+	}
+}
