@@ -1,0 +1,32 @@
+# One private Harvey per client. Harvey itself only listens on 127.0.0.1;
+# Caddy is the only thing exposed to the internet and gives it HTTPS.
+services:
+  harvey:
+    build:
+      context: ..
+      args:
+        HARVEY_UID: ${HARVEY_UID:-1000}
+        HARVEY_GID: ${HARVEY_GID:-1000}
+    network_mode: host
+    command: ["dashboard"]
+    volumes:
+      - type: bind
+        source: ..
+        target: /app
+      - type: bind
+        source: ${HOME}/.claude          # client's own Claude login lives here
+        target: /home/harvey/.claude
+    restart: unless-stopped
+    init: true
+    logging: {driver: json-file, options: {max-size: "10m", max-file: "3"}}
+  caddy:
+    image: caddy:2
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+volumes:
+  caddy_data:
